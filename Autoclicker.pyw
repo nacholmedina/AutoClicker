@@ -1,13 +1,21 @@
+import os
+import sys
 import wx
 import time
 import threading
 import pyautogui
 import webbrowser
 
+def resource_path(name):
+    """Resolve a bundled file both when running the script and inside the PyInstaller exe."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, name)
+
+
 class MyFrame(wx.Frame):
     def __init__(self):
         super().__init__(None, title="AutoClicker", size=(300, 250))
-        self.icon = wx.Icon("icon.ico", wx.BITMAP_TYPE_ICO)
+        self.icon = wx.Icon(resource_path("icon.ico"), wx.BITMAP_TYPE_ICO)
         self.SetIcon(self.icon)
         panel = wx.Panel(self)
         panel.SetBackgroundColour(wx.Colour(240, 240, 240))
@@ -47,7 +55,7 @@ class MyFrame(wx.Frame):
         created_by_text = wx.StaticText(panel, label="Created with ♥ by @nacholmedina", style=wx.ALIGN_CENTER_VERTICAL)
         created_by_text.SetMinSize(created_by_text.GetBestSize())  # Adjust size to fit text
         hbox_bottom.Add(created_by_text, flag=wx.ALIGN_CENTER_VERTICAL|wx.LEFT|wx.RIGHT|wx.TOP, border=20)
-        linkedin_button = wx.BitmapButton(panel, bitmap=wx.Bitmap("linkedin_icon.ico", wx.BITMAP_TYPE_ICO ), size=(24, 24))
+        linkedin_button = wx.BitmapButton(panel, bitmap=wx.Bitmap(resource_path("linkedin_icon.ico"), wx.BITMAP_TYPE_ICO ), size=(24, 24))
         linkedin_button.Bind(wx.EVT_BUTTON, self.on_open_linkedin)
         hbox_bottom.Add(linkedin_button, flag=wx.ALIGN_CENTER_VERTICAL|wx.RIGHT|wx.TOP, border=15)
         hbox_bottom.AddStretchSpacer()

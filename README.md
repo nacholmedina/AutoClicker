@@ -10,7 +10,7 @@ Copy code
 pip install -r requirements.txt
 Open terminal and excecute command: Python Autoclicker.pyw
 To buid a .exe file just execute the command: 
-pyinstaller --onefile --windowed --icon=icon.ico --add-data="icon.ico;." Autoclicker.py
+pyinstaller --onefile --windowed --icon=icon.ico --add-data="icon.ico;." --add-data="linkedin_icon.ico;." Autoclicker.pyw
 Make sure your icon.ico file its inside the same folder as the main script, if you are still having truble loading the icon, make sure to add the file path to the command: 
 pyinstaller --onefile --windowed --icon=icon.ico --add-data="YourIconFilePath";." Autoclicker.py
 After following this process you will create a dist folder with an Autoclicker.exe file isnide it, just open it to execute the software. 
